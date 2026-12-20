@@ -1,0 +1,90 @@
+# Loom's CI: the suite (with the fuzzer and the sweep over every example)
+# on macOS, Windows, and Linux, then each example fuzzed with this run's
+# seed. Manual like olang's (dispatch it from the Actions tab), to keep
+# the Actions bill at zero; the local gate is tools/verify.sh.
+name: CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      olang_ref:
+        description: "the olang branch or tag to build (it needs the gui feature)"
+        default: main
+      rounds:
+        description: "fuzz rounds per example"
+        default: "40"
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: loom
+      - uses: actions/checkout@v4
+        with:
+          repository: open-lang/olang
+          ref: ${{ inputs.olang_ref }}
+          path: olang
+      # the terminal face is Heddle's (olang.toml: path ../heddle)
+      - uses: actions/checkout@v4
+        with:
+          repository: open-lang/heddle
+          path: heddle
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: olang
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libssl-dev libfontconfig1-dev libxkbcommon-dev libwayland-dev
+      - name: Build olang
+        working-directory: olang
+        run: cargo build --release --bin olang
+      - name: Check
+        working-directory: loom
+        shell: bash
+        run: ../olang/target/release/olang check .
+      - name: Suite (the fuzzer and the sweep included)
+        working-directory: loom
+        shell: bash
+        run: ../olang/target/release/olang test
+      - name: The terminal face in a real pseudo-terminal
+        if: runner.os != 'Windows'
+        working-directory: loom
+        env:
+          OLANG: ${{ github.workspace }}/olang/target/release/olang
+        run: python3 tools/pty_check.py
+      - name: Fuzz every example with this run's seed
+        working-directory: loom
+        shell: bash
+        env:
+          OLANG: ${{ github.workspace }}/olang/target/release/olang
+        run: |
+          for ex in counter form gallery workspace table; do
+            "$OLANG" tools/loom.ol fuzz --program examples.$ex.app --rounds ${{ inputs.rounds }} --steps 40 --seed ${{ github.run_number }}
+          done
+      # A platform's first run writes its pixel snapshots; keep them (and
+      # a failure's actual and difference images) to commit or inspect.
+      - name: Keep the pixel snapshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapshots-${{ matrix.os }}
+          path: |
+            loom/**/__snapshots__/*.actual.png
+            loom/**/__snapshots__/*.diff.png
+            loom/**/__snapshots__/*.png

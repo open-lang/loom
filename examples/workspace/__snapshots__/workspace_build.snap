@@ -1,0 +1,18 @@
+"          Label "Files"
+          List "Files"
+            ListItem "main.ol" [selected]
+            ListItem "lib/app.ol"
+            ListItem "lib/view.ol"
+            ListItem "tests/app_test.ol"
+            ListItem "README.md"
+        Splitter "Resize" = 30%
+          GenericContainer "Views"
+            TabList "Views"
+              Tab "Preview"
+              Tab "Build" [focused, selected]
+            Splitter
+            TabPanel "Build"
+                  Button "Build"
+                  Button "Stop" [disabled]
+                Log "Build log"
+                  Label "build started""

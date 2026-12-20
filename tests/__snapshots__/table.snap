@@ -1,0 +1,10 @@
+"        Table "Files" [focused]
+          Row
+            ColumnHeader "Name"
+            ColumnHeader "Size"
+            Row [selected]
+              Cell "a.ol"
+              Cell "12"
+            Row
+              Cell "b.ol"
+              Cell "3""

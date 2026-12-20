@@ -1,0 +1,9 @@
+version = 1
+
+[package.heddle]
+checksum = "7d546e0b54942618071dcd6c1465f2ad7ca224ac6ae08b6020631ffc95905037"
+dependencies = []
+
+[package.heddle.source]
+kind = "path"
+path = "../heddle"

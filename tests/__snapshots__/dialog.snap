@@ -1,0 +1,4 @@
+"  Dialog "Sure?"
+      Heading "Sure?"
+      Label "Really."
+        Button "Yes" [focused]"

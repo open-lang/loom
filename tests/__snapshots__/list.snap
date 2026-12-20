@@ -1,0 +1,4 @@
+"        List "Letters" [focused]
+          ListItem "a"
+          ListItem "b"
+          ListItem "c" [selected]"

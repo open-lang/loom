@@ -1,0 +1,16 @@
+"          Label "Files"
+          List "Files" [focused]
+            ListItem "main.ol" [selected]
+            ListItem "lib/app.ol"
+            ListItem "lib/view.ol"
+            ListItem "tests/app_test.ol"
+            ListItem "README.md"
+        Splitter "Resize" = 30%
+          GenericContainer "Views"
+            TabList "Views"
+              Tab "Preview" [selected]
+              Tab "Build"
+            Splitter
+            TabPanel "Preview"
+                Heading "main.ol"
+                Label "The file's contents would show here.""

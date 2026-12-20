@@ -1,0 +1,6 @@
+"          TextInput "Name" = Ada
+          MultilineTextInput "Notes" = line
+two
+          CheckBox "I agree" [checked]
+            Label "I agree"
+          Button "Go" [focused]"

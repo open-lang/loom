@@ -1,0 +1,12 @@
+[package]
+name = "loom"
+version = "0.4.0"
+public = ["test", "lib.test", "lib.invariants", "lib.perform", "lib.replay", "lib.view", "lib.engine", "lib.commands", "lib.compare", "lib.fuzz", "lib.sweep"]
+authors = []
+license = "MIT"
+# Carried by an application built with `olang build --app` (asset.read).
+assets = ["fonts"]
+
+# The terminal face (SPEC §12) is Heddle's: lib/terminal.ol translates.
+[dependencies.heddle]
+path = "../heddle"

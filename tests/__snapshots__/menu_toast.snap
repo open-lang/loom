@@ -1,0 +1,4 @@
+"          Button "Anchor"
+  Menu
+      MenuItem "One" [focused]
+  Status "Saved.""

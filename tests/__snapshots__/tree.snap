@@ -1,0 +1,9 @@
+"        Tree "Files" [focused]
+          TreeItem "src"
+            Button "Collapse"
+          TreeItem "main.ol"
+          TreeItem "lib" [selected]
+            Button "Collapse"
+          TreeItem "app.ol"
+          TreeItem "view.ol"
+          TreeItem "README.md""

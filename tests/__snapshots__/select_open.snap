@@ -1,0 +1,5 @@
+"        Button "Size" = Large
+  Menu
+      MenuItem "Small"
+      MenuItem "Medium"
+      MenuItem "Large" [focused, selected]"
