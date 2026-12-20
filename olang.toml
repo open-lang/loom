@@ -8,5 +8,5 @@ license = "MIT"
 assets = ["fonts"]
 
 # The terminal face (SPEC §12) is Heddle's: lib/terminal.ol translates.
-[dependencies.heddle]
-path = "../heddle"
+[dependencies]
+heddle = { github = "open-lang/heddle", branch = "main" }

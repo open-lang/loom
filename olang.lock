@@ -1,9 +1,13 @@
 version = 1
 
 [package.heddle]
+version = "0.2.0"
 checksum = "7d546e0b54942618071dcd6c1465f2ad7ca224ac6ae08b6020631ffc95905037"
 dependencies = []
 
 [package.heddle.source]
-kind = "path"
-path = "../heddle"
+kind = "shelf"
+shelf = "heddle"
+rev = "cc0a97a6247a776c8e4a025ec0c1f332dbf58621"
+github = "open-lang/heddle"
+reference = "branch main"

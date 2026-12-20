@@ -33,22 +33,21 @@ run({ init: (args) => (0, []), update: (count, message) => (count + 1, []), view
 
 ## Getting started
 
-Loom needs olang 1.1.3 or newer. It finds Heddle in the folder beside it,
-so clone the two together:
+Loom needs olang 1.1.3 or newer.
 
 ```bash
-git clone https://github.com/open-lang/heddle
+otc add open-lang/loom
+```
+
+Heddle is fetched automatically from `olang.lock` when Loom is installed.
+
+Or clone it and try an example:
+
+```bash
 git clone https://github.com/open-lang/loom
 cd loom
 olang examples/counter/main.ol
 olang examples/form/main.ol --terminal
-```
-
-To use it in a project, name the folder in `olang.toml`:
-
-```toml
-[dependencies]
-loom = { path = "../loom" }
 ```
 
 The other examples are `code`, `gallery`, `notes`, `table` and
