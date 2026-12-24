@@ -149,4 +149,4 @@ share use lib.profiler { profiler_card, profiler_tile, profiler_legend, profiler
 share use lib.compare { diff_lines, diff_chars, diff_fold, diff_marked, diff_view, png_size, image_fit, image_compare, image_compare_ops, image_compare_height, image_swipe_at }
 
 /// The version of this package.
-share let VERSION = "0.4.0"
+share let VERSION = "0.4.1"

@@ -1,6 +1,6 @@
 [package]
 name = "loom"
-version = "0.4.0"
+version = "0.4.1"
 public = ["test", "lib.test", "lib.invariants", "lib.perform", "lib.replay", "lib.view", "lib.engine", "lib.commands", "lib.compare", "lib.fuzz", "lib.sweep"]
 authors = []
 license = "MIT"
