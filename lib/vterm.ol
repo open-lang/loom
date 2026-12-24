@@ -17,7 +17,8 @@
 //!   (`xt_sel_*`), copied as text;
 //! - links in a line (`terminal_links_in_text`): URLs and `path:line:col`;
 //! - the canvas (`terminal_view`): focusable, `pass_keys: "plain"` (every chord
-//!   without ⌘ is the terminal's; ⌘'s stay the program's commands),
+//!   without ⌘ is the terminal's; ⌘'s stay the program's commands. Off the
+//!   Mac, ctrl with a key is the terminal's and ctrl+shift's are commands),
 //!   `input` (Tab is its own, the input method's text arrives as `on_text`).
 //!
 //! The child is a `pty_stream` (lib/effects.ol) given the screen: its

@@ -41,8 +41,9 @@ share let SLOW_TURN_WARN_MS = 250.0
 share let SLOW_TURN_PROBLEM_MS = 2000.0
 /// The turns a contained error's replay holds at most (at least half).
 share let REPLAY_RING_TURNS = 64
-// The chord that shows or hides the HUD (⌃⌥⌘H).
-let DEBUG_HUD_CHORD = "mod+ctrl+alt+h"
+// The chord that shows or hides the HUD: ⌃⌥⌘H, and ctrl+alt+h off the Mac,
+// where `mod` is the control key.
+let DEBUG_HUD_CHORD = if os.os_type() == "macos" => "mod+ctrl+alt+h" else => "mod+alt+h"
 // How a drain's problem starts when the program raised it: an error
 // contained, or a turn stopped for its messages without end.
 let PROGRAM_PROBLEM_PREFIX = "the program's "

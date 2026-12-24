@@ -29,7 +29,7 @@ test "the centre sits in the middle of the window, the ends clear of the lights"
     assert(name[0] >= 76.0 + 12.0, "clear of the lights: " + show(name))
 }
 
-test "a press on the bar moves the window; on its controls it does not" {
+fn check_presses_on_the_bar() = {
     let session = drive(BARRED_APP)
     if gui.platform().window_titlebar != true => return ()
     let engine_window = gui_window(session)
@@ -43,6 +43,10 @@ test "a press on the bar moves the window; on its controls it does not" {
     assert(gui.read(engine_window, "drags", (name[0] + 2.0, name[1] + 4.0)) == true, "the label: " + show(gui.read(engine_window, "hit", (name[0] + 2.0, name[1] + 4.0))))
     // below the bar, the window's content
     assert_eq(gui.read(engine_window, "drags", (300.0, 60.0)), false)
+}
+
+test "a press on the bar moves the window; on its controls it does not" {
+    check_presses_on_the_bar()
 }
 
 test "a window with a tab bar: the row is the title strip, the tabs' room under it" {

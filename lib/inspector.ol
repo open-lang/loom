@@ -119,10 +119,13 @@ share fn window_pointer(key) = map_get(cell.get(WINDOW_POINTERS), show(key))
 share fn window_engine(key) = map_get(cell.get(WINDOW_ENGINE_HANDLES), show(key))
 
 // The chords: ⌃⌥⌘I shows or hides it, ⌃⌥⌘T switches its panel, ⌃⌥⌘R the rainbow.
+// Off the Mac `mod` is the control key: ctrl+alt with the letter.
+let INSPECTOR_CHORD_MODIFIERS = if os.os_type() == "macos" => "mod+ctrl+alt+" else => "mod+alt+"
+
 fn inspector_chord_action(item) = {
     if item.src != "input" || item.event.kind != "key" => return ()
     let chord = item.event.mod_chord
-    if chord == "mod+ctrl+alt+i" => "toggle" else if chord == "mod+ctrl+alt+t" => "mode" else if chord == "mod+ctrl+alt+r" => "rainbow" else => ()
+    if chord == INSPECTOR_CHORD_MODIFIERS + "i" => "toggle" else if chord == INSPECTOR_CHORD_MODIFIERS + "t" => "mode" else if chord == INSPECTOR_CHORD_MODIFIERS + "r" => "rainbow" else => ()
 }
 
 // The rainbow on or off in every window the engine can tint.

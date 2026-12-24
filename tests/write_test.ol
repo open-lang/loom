@@ -9,7 +9,8 @@ fn new_write_test_folder(name) = {
     let _c = fs.create_dir_all(folder)
     folder
 }
-fn file_mode(path) = str.trim(unwrap(os.exec(["/usr/bin/stat", "-f", "%Lp", path])).stdout)
+// the Mac's `stat` and Linux's spell it differently
+fn file_mode(path) = str.trim(unwrap(os.exec(["/usr/bin/stat"] + (if os.os_type() == "macos" => ["-f", "%Lp"] else => ["-c", "%a"]) + [path])).stdout)
 
 test "a write that cannot finish leaves the file as it was" {
     let folder = new_write_test_folder("fail")

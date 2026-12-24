@@ -74,7 +74,7 @@ fn wait_for_answer_lines(inbox, request_id, timeout_ms, is_done) = {
     lines
 }
 
-test "the performer watches the real tree: files made, a folder with a file, one removed, the ignored left out; cancelled, it stops" {
+fn check_the_real_tree() = {
     if !watch_tree_ok() || os.os_type() != "macos" => return ()
     let dir = fs.join(os.temp_dir(), "loom-watch-" + to_string(os.pid()))
     let _r = fs.remove_dir_all(dir)
@@ -103,6 +103,10 @@ test "the performer watches the real tree: files made, a folder with a file, one
     let more = wait_for_answer_lines(inbox, 7, 600, (ls) => false)
     assert_eq(len(more), 0)
     let _r2 = fs.remove_dir_all(dir)
+}
+
+test "the performer watches the real tree: files made, a folder with a file, one removed, the ignored left out; cancelled, it stops" {
+    check_the_real_tree()
 }
 
 test "a folder that is not there is said once as an error" {

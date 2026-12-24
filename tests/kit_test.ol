@@ -34,12 +34,16 @@ fn kit_program(content, width = 420, height = 200) = {
 // Each set's pixels and invariants — light, dark, high contrast — each
 // from a session of its own (`make_session(context)`: a branched session draws on the
 // one headless window it shares).
+let ON_A_MAC = os.os_type() == "macos"
+
 fn snapshot_in_each_context(make_session, name) = {
     for (suffix, context) in [("light", { dark: false }), ("dark", { dark: true }), ("contrast", { dark: false, contrast: true })] {
         let session = make_session(context)
         let problems = filter(invariants(session, { full: true }), (p) => p.kind != "focus")
         assert_eq(map(problems, (p) => p.kind + ": " + p.detail), [])
-        let _s = snapshot(session, "kit_" + name + "_" + suffix)
+        // drawn on a Mac: elsewhere a chord is written in words, and the
+        // system's monospaced font is another
+        if ON_A_MAC || !contains(["chord", "chord_recording", "fields"], name) => { let _s = snapshot(session, "kit_" + name + "_" + suffix) }
     }
     name
 }
@@ -55,9 +59,13 @@ test "the tokens: one type scale, a 4-pixel grid, motion that stops under Reduce
 }
 
 test "chords as the Mac writes them, and which can be a shortcut" {
-    assert_eq(kit_chord_text("mod+shift+k"), "⇧⌘K")
-    assert_eq(kit_chord_text("ctrl+alt+mod+p"), "⌃⌥⌘P")
-    assert_eq(kit_chord_text("mod+enter"), "⌘↩")
+    if ON_A_MAC => {
+        assert_eq(kit_chord_text("mod+shift+k"), "⇧⌘K")
+        assert_eq(kit_chord_text("ctrl+alt+mod+p"), "⌃⌥⌘P")
+        assert_eq(kit_chord_text("mod+enter"), "⌘↩")
+    } else => {
+        assert_eq(kit_chord_text("mod+shift+k"), "Ctrl+Shift+K")
+    }
     assert_eq(kit_chord_text("f5"), "F5")
     assert(is_shortcut_chord("mod+p"))
     assert(is_shortcut_chord("f5"))

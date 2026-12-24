@@ -657,7 +657,19 @@ fn report_colon_tag_message(runtime, message) = {
 
 // Whether a node that takes the plain chords (`pass_keys: "plain"`)
 // takes `chord`: one without ⌘ that it does not keep for the program.
-fn takes_plain_chord(node, chord) = !str.contains(show(chord), "mod+") && !contains(prop_or(node, "keep_keys", []), chord)
+// Off the Mac `mod` is the control key, which a terminal's programs need
+// (ctrl+c, ctrl+d): there it takes ctrl with a key, and the chords with
+// shift too stay commands, as in other terminals. So do the text size's.
+fn takes_plain_chord(node, chord) = {
+    let spelled = show(chord)
+    let keeps = map(prop_or(node, "keep_keys", []), control_as_mod)
+    if contains(keeps, control_as_mod(spelled)) => false
+    else if !str.contains(spelled, "mod+") => true
+    else => SYSTEM_NAME != "macos" && !str.contains(spelled, "shift+") && !contains(["mod+=", "mod+-", "mod+0"], spelled)
+}
+
+// A chord with ctrl spelled `mod` where they are one key.
+fn control_as_mod(chord) = if SYSTEM_NAME == "macos" => chord else => chord_of(str.replace(show(chord), "ctrl+", "mod+"))
 
 // The focused node of the front window when it takes the plain chords
 // (`pass_keys: "plain"`: a terminal), else ().
@@ -2365,7 +2377,8 @@ fn handle_key_event(runtime, window_key, event) = {
         let pass_keys = prop_or(focused_node, "pass_keys", [])
         // `pass_keys: "all"`: every chord is the node's (a shortcut recorder);
         // `"plain"`: every chord without ⌘ but those it keeps for the
-        // program (`keep_keys`) — a terminal: ⌘'s stay commands
+        // program (`keep_keys`), a terminal: ⌘'s stay commands (off the
+        // Mac, ctrl+shift's: see `takes_plain_chord`)
         let all = pass_keys == "all" || (pass_keys == "plain" && takes_plain_chord(focused_node, if mod_chord == () => raw_chord else => chord_of(mod_chord)))
         // (a recorder hears the chord as a command table spells it: `mod+p`)
         let heard = if all && mod_chord != () => [chord_of(mod_chord), raw_chord] else => [raw_chord, if mod_chord == () => () else => chord_of(mod_chord)]
@@ -2441,8 +2454,9 @@ share fn apply_input_event(runtime_before, window_key, event) = {
         let capturer = all_chords_capturer(runtime_before)
         if command != () && capturer != () && len(command.keys ?? []) > 0 => return enqueue_message_if_any(runtime_before, styled_field_message(runtime_before, node_message(capturer, prop(capturer, "on_key"), chord_of(command.keys[0]), "key"), #{}, "key"))
         // a chord without ⌘ while a terminal has the focus is the terminal's
-        // (⌃G, ⌃J, ⌃Space), unless it keeps it for the program
-        let plain = if command == () || len(command.keys ?? []) == 0 => () else => plain_chord_capturer(runtime_before)
+        // (⌃G, ⌃J, ⌃Space), unless it keeps it for the program. Only the
+        // Mac's menu bar takes keys: elsewhere this is an item chosen
+        let plain = if SYSTEM_NAME != "macos" || command == () || len(command.keys ?? []) == 0 => () else => plain_chord_capturer(runtime_before)
         if plain != () && takes_plain_chord(plain[2], chord_of(command.keys[0])) => return enqueue_message_if_any(runtime_before, menu_chord_key_message(runtime_before, plain[2], chord_of(command.keys[0])))
         // the focused role's own command for the same chord
         let own = if command == () => () else => focused_role_command(runtime_before, command)

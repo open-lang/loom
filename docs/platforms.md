@@ -2,10 +2,10 @@
 
 Loom is developed, used and verified on macOS.
 
-Linux (arm64) was last built and tested in October 2026, headless in a
-container: the suite, the pseudo-terminal check and the benchmark gate
-passed there (the gate's Linux baseline is
-`tools/bench_baseline.linux.json`). A real Linux window has
+Linux (arm64) was last tested in December 2026 on olang 1.2.0, headless in
+an Ubuntu 24.04 container: the suite and the pseudo-terminal check passed
+there. The benchmark gate last passed there in October 2026 (its Linux
+baseline is `tools/bench_baseline.linux.json`). A real Linux window has
 not been tried. Windows compiles and has not been run. VoiceOver is the
 only screen reader tried.
 
@@ -24,4 +24,5 @@ program checks rather than finds out:
 | input methods | yes | yes (not tried) | text-input-v3 (not tried) |
 | the screen reader | VoiceOver | UI Automation (not tried) | AT-SPI (not tried) |
 | the text-end chord in a field | ⌘↓ / ⌘↑ | ctrl+end / ctrl+home | ctrl+end / ctrl+home |
+| ctrl with a key in a terminal (`terminal_view`) | the terminal's; ⌘'s are commands | the terminal's; ctrl+shift's and the text size's are commands | as Windows |
 | no display | — | — | `gui.open` says so; `run` takes the terminal face |

@@ -11,7 +11,7 @@ use lib.effects { after }
 use lib.code { code_editor, code_mode }
 use lib.editor { editor_state, editor_select, editor_update }
 use lib.invariants { invariants }
-use lib.test { drive, model, settle, advance, scroll_by, scroll_at, pointer_at, bounds, set_context, gui_window, click, snapshot, set_model, press, type_text, caret_at, resize, focused }
+use lib.test { drive, model, settle, advance, scroll_by, scroll_at, pointer_at, bounds, set_context, gui_window, click, snapshot, set_model, press, type_text, caret_at, resize, focused, move_caret_to_text_end }
 
 // Ink (see `ink_of`) above which a pixel is the bar's thumb, and under which nothing is drawn.
 let THUMB_INK_MIN = 40
@@ -172,7 +172,7 @@ fn tall_field_program() = {
 test "a focused field taller than its region is kept in view by its caret, not its top, when the region is made shorter" {
     let session = drive(tall_field_program(), { size: (640, 400) }) |> click("go")
     assert_eq(focused(session), "tall")
-    let at_end = press(session, "mod+down")
+    let at_end = move_caret_to_text_end(session)
     // the caret at the text's end, the region scrolled down to it
     assert(scroll_offset(at_end, "cells") > 500.0)
     assert(caret_at(at_end) != ())

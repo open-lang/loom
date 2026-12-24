@@ -227,6 +227,8 @@ fn terminal_program() = { init: new_terminal_model, update: update_terminal_mode
                                command("clear_term", "Clear the Terminal", "clear_term", { keys: ["mod+j"], context: "canvas", hidden: true }),
                                command("panel", "Panel", "panel", { keys: ["mod+j"], menu: "View" })] }
 
+let ON_A_MAC = os.os_type() == "macos"
+
 test "a terminal program: output streamed, keys and text to the child, ⌘ keys stay commands" {
     let started = drive(terminal_program())
     assert(stream_running(started, "term"), "the shell runs while listed")
@@ -236,20 +238,36 @@ test "a terminal program: output streamed, keys and text to the child, ⌘ keys 
     assert_eq(focused(clicked), "term:c")
     let keyed = press(press(press(clicked, "ctrl+c"), "up"), "tab")
     let typed = type_text(keyed, "ls")
-    let after_command = press(typed, "mod+k")
+    // off the Mac ctrl+k is the child's, and the item is chosen from the menu
+    let after_command = if ON_A_MAC => press(typed, "mod+k") else => invoke(typed, "clear")
     assert_eq(model(after_command).cmds, 1, "⌘K is the program's command")
     assert_eq(stream_writes(after_command, "term"), ["\u{3}", ESCAPE + "[A", "\t", "ls"])
     // the menu bar's key equivalents: ⌃G is the terminal's, ⌃` the
     // program's (kept), ⌘J the focused role's own command
     let after_menu_keys = invoke(invoke(invoke(after_command, "goto"), "leave"), "panel")
-    assert(model(after_menu_keys).goto != true && model(after_menu_keys).left == true, "⌃G to the terminal, ⌃` kept")
+    assert(model(after_menu_keys).left == true, "⌃` kept")
     assert(model(after_menu_keys).cleared == true && model(after_menu_keys).panel != true, "⌘J: the canvas's command")
-    assert_eq(stream_writes(after_menu_keys, "term")[4], "\u{7}", "⌃G reached the child")
+    if ON_A_MAC => {
+        assert(model(after_menu_keys).goto != true, "⌃G to the terminal")
+        assert_eq(stream_writes(after_menu_keys, "term")[4], "\u{7}", "⌃G reached the child")
+    } else => { assert(model(after_menu_keys).goto == true, "an item chosen from the drawn menu runs") }
     let composed = compose(after_menu_keys, "に", "日本")
     assert(contains(model(composed).texts, ("text", "日本")), "the input method's text arrives committed")
     let ended = stream_end(composed, "term", 0)
     assert_eq(model(ended).ended, 0)
     assert(!stream_running(ended, "term"), "the stream gone")
+}
+
+test "off the Mac, ctrl with a key is the terminal's; what it keeps, ctrl+shift and the text size are not" {
+    if !ON_A_MAC => {
+        let clicked = click(drive(terminal_program()), "term:c")
+        let keyed = fold(["ctrl+c", "ctrl+d", "ctrl+k", "ctrl+left"], clicked, (session, chord) => press(session, chord))
+        assert_eq(stream_writes(keyed, "term"), ["\u{3}", "\u{4}", "\u{b}", ESCAPE + "[1;5D"])
+        assert_eq(model(keyed).cmds, 0)
+        let kept = press(press(press(keyed, "ctrl+`"), "ctrl+shift+c"), "ctrl+=")
+        assert_eq(model(kept).left, true)
+        assert_eq(len(stream_writes(kept, "term")), 4)
+    }
 }
 
 fn appearance_sets() = [("light", { dark: false, contrast: false }), ("dark", { dark: true, contrast: false }), ("contrast", { dark: false, contrast: true })]
@@ -268,7 +286,8 @@ test "a terminal's pixels hold the invariants in light, dark and high contrast" 
         let session = set_context(drive(terminal_program_with_look(context.dark, context.contrast)), context)
         let coloured = stream_line(click(session, "term:c"), "term", { data: colours })
         assert_eq(len(invariants(coloured)), 0, name + ": " + show(invariants(coloured)))
-        let _ = snapshot(coloured, "vterm_" + name)
+        // 漢字 is drawn in a font of the system's, so the picture is the Mac's
+        if ON_A_MAC => { let _ = snapshot(coloured, "vterm_" + name) }
     }
 }
 

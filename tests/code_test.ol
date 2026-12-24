@@ -5,7 +5,7 @@
 //! slide in and close by Escape (lib/panels.ol); a stream kept with its
 //! input open (write_stream, played by the driver).
 use examples.code.app { PROGRAM, SAMPLE }
-use lib.test { set_model, drive, click, press, type_text, model, focused, find, snapshot, selection_of, advance, set_context, stream_line, stream_writes, stream_running, stream_end, text_of, bounds, click_at, hover, gui_window, invoke }
+use lib.test { set_model, drive, click, press, type_text, model, focused, find, snapshot, selection_of, advance, set_context, stream_line, stream_writes, stream_running, stream_end, text_of, bounds, click_at, hover, gui_window, invoke, move_caret_to_text_start }
 use lib.inspect { sparkline_ops }
 use lib.editor { editor_text, editor_selection, editor_place, editor_top, editor_state }
 use lib.code { code_gutter_width, code_lex_lines, CODE_NUMBER, CODE_STYLES, CODE_ERROR, CODE_WARNING, code_brackets, code_tokens, code_goto, code_mode, code_lang_of, CODE_FUNCTION, CODE_KEYWORD, CODE_BRACKET, CODE_STRING, CODE_PROPERTY, CODE_COMMENT, CODE_OPERATOR, CODE_CONSTANT, CODE_TYPE }
@@ -55,19 +55,19 @@ test "the caret beside a bracket marks its match; Enter after one indents, and p
 test "a comment taken off with a selection inside its mark leaves the selection at the line's start" {
     // (found by fuzzing: the selection ended at -2, and a status bar's
     // place raised)
-    let session = open_editor("// let a = 1\nlet b = 2") |> press("mod+up") |> press("shift+right")
+    let session = open_editor("// let a = 1\nlet b = 2") |> move_caret_to_text_start() |> press("shift+right")
     assert_eq(selection_of(session, "ed"), (0, 1))
     let uncommented = press(session, "mod+/")
     assert_eq(editor_text_of(uncommented), "let a = 1\nlet b = 2")
     assert_eq(selection_of(uncommented, "ed"), (0, 0))
     // the other way round too
-    let other_way = open_editor("// let a = 1") |> press("mod+up") |> press("right") |> press("shift+left") |> press("mod+/")
+    let other_way = open_editor("// let a = 1") |> move_caret_to_text_start() |> press("right") |> press("shift+left") |> press("mod+/")
     assert_eq(editor_text_of(other_way), "let a = 1")
     assert_eq(selection_of(other_way, "ed"), (0, 0))
 }
 
 test "a comment is toggled over the selected lines, one step of undo" {
-    let session = open_editor("let a = 1\n  let b = 2\nlet c = 3") |> press("mod+up") |> press("shift+down") |> press("shift+down")
+    let session = open_editor("let a = 1\n  let b = 2\nlet c = 3") |> move_caret_to_text_start() |> press("shift+down") |> press("shift+down")
     let commented = press(session, "mod+/")
     assert_eq(editor_text_of(commented), "// let a = 1\n//   let b = 2\nlet c = 3")
     let uncommented = press(commented, "mod+/")
@@ -81,7 +81,7 @@ test "a comment is toggled over the selected lines, one step of undo" {
 }
 
 test "the gutter numbers the lines and marks one; the bracket and the caret's line show" {
-    let session = open_editor() |> press("mod+up") |> press("down") |> press("mod+right")
+    let session = open_editor() |> move_caret_to_text_start() |> press("down") |> press(if os.os_type() == "macos" => "mod+right" else => "end")
     snapshot(session, "code_editor")
     let dark = set_context(session, { dark: true })
     snapshot(dark, "code_editor_dark")
@@ -175,7 +175,7 @@ fn with_result_lens(session, height = 36) = set_model(session, map_set(model(ses
 test "a lens makes room under its line; the caret passes over it, and a press in it is said" {
     let opened = open_editor()
     let before = bounds(opened, "ed")
-    let session = with_result_lens(opened) |> press("mod+up") |> press("down") |> press("down") |> press("down")
+    let session = with_result_lens(opened) |> move_caret_to_text_start() |> press("down") |> press("down") |> press("down")
     // the caret went from line 2 to line 3, over the band
     assert_eq(editor_place(editor_of(session))[2], 3)
     // a press in the band: the lens's message, the caret where it was
