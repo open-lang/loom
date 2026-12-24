@@ -9,6 +9,6 @@ dependencies = []
 [package.heddle.source]
 kind = "shelf"
 shelf = "heddle"
-rev = "cc0a97a6247a776c8e4a025ec0c1f332dbf58621"
+rev = "83a644a18d3f13f7ab29211de38bf035ff370e2b"
 github = "open-lang/heddle"
 reference = "branch main"
