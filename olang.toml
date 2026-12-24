@@ -4,6 +4,7 @@ version = "0.4.0"
 public = ["test", "lib.test", "lib.invariants", "lib.perform", "lib.replay", "lib.view", "lib.engine", "lib.commands", "lib.compare", "lib.fuzz", "lib.sweep"]
 authors = []
 license = "MIT"
+olang = "1.2.0"
 # Carried by an application built with `olang build --app` (asset.read).
 assets = ["fonts"]
 

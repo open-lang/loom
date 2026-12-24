@@ -4,7 +4,7 @@
 # regression above 20% against tools/bench_baseline.json).
 set -u
 cd "$(dirname "$0")/.."
-OLANG="${OLANG:-../../olang/target/release/olang}"
+OLANG="${OLANG:-olang}"
 fail=0
 run() { local name="$1"; shift; if "$@" > ".build/verify-$name.log" 2>&1; then printf '%-12s ok\n' "$name"; else printf '%-12s FAIL (.build/verify-%s.log)\n' "$name" "$name"; fail=1; fi; }
 mkdir -p .build

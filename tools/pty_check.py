@@ -3,7 +3,7 @@
 pseudo-terminal (Heddle's tty backend underneath).
 
     python3 tools/pty_check.py            (from the repository root)
-    OLANG=../../olang/target/release/olang python3 tools/pty_check.py
+    OLANG=/path/to/olang python3 tools/pty_check.py
 
 Each scenario runs an example with `--terminal` under a pty of 100x30,
 sends keys, reads what it drew, and checks that the terminal was given

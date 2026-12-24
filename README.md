@@ -33,7 +33,7 @@ run({ init: (args) => (0, []), update: (count, message) => (count + 1, []), view
 
 ## Getting started
 
-Loom needs olang 1.1.3 or newer.
+Loom needs olang 1.2.0 or newer.
 
 ```bash
 otc add open-lang/loom
@@ -71,7 +71,7 @@ on macOS; Linux and Windows are previews.
 ```bash
 olang check .
 olang test
-OLANG=olang tools/verify.sh    # both, plus the benchmarks
+tools/verify.sh    # both, plus the benchmarks
 ```
 
 ## License
