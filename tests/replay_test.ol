@@ -1,8 +1,8 @@
 //! Record and replay: the real loop (lib/run.ol) runs a session against
 //! headless windows from a script and records it; the replay reaches the
 //! same model after every turn and the same frames at the end.
-use examples.counter.app { PROGRAM as COUNTER }
-use examples.workspace.app { PROGRAM as WORKSPACE }
+use examples.counter.app as counter_app { PROGRAM as COUNTER }
+use examples.workspace.app as workspace_app { PROGRAM as WORKSPACE }
 use lib.run { run }
 use lib.view { window, scroll, column, row, text }
 use lib.test { drive, bounds }

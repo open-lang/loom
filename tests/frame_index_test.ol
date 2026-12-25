@@ -5,11 +5,11 @@
 use lib.layout { layout, layout_ctx }
 use lib.theme { theme }
 use lib.view { windows_of, children_of, role_of }
-use examples.counter.app { PROGRAM as COUNTER }
-use examples.form.app { PROGRAM as FORM }
-use examples.gallery.app { PROGRAM as GALLERY }
-use examples.table.app { PROGRAM as TABLE }
-use examples.workspace.app { PROGRAM as WORKSPACE }
+use examples.counter.app as counter_app { PROGRAM as COUNTER }
+use examples.form.app as form_app { PROGRAM as FORM }
+use examples.gallery.app as gallery_app { PROGRAM as GALLERY }
+use examples.table.app as table_app { PROGRAM as TABLE }
+use examples.workspace.app as workspace_app { PROGRAM as WORKSPACE }
 
 // Where a placement's height is in its `abs` box (x, y, width, height).
 let BOX_HEIGHT = 3

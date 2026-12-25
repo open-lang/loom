@@ -32,8 +32,8 @@
 // pass, inside its timed region (layout_update_ms:0.25 is a third of its
 // baseline) — the gate fails on it.
 
-use examples.counter.app { PROGRAM as COUNTER }
-use examples.form.app { PROGRAM as FORM }
+use examples.counter.app as counter_app { PROGRAM as COUNTER }
+use examples.form.app as form_app { PROGRAM as FORM }
 use lib.test { drive, press, click }
 
 // A baseline is a machine's: macOS's is tools/bench_baseline.json (what

@@ -68,6 +68,22 @@ fn thread_that_moved(before) = {
     moved
 }
 
+// Waits until no thread has begun or changed a wait for `SETTLED_POLLS` polls. A worker from the test before that goes
+// idle late would be taken for the one that got this test's job.
+let SETTLED_POLLS = 30
+fn wait_for_settled_workers() = {
+    let mut waiting = waiting_threads()
+    let mut same = 0
+    let mut polls = 0
+    while same < SETTLED_POLLS && polls < ANSWER_WAITS_MAX * 5 {
+        let _waited = chan.recv_timeout(chan.new(), { timeout_ms: 10 })
+        let now = waiting_threads()
+        same = if now == waiting => same + 1 else => 0
+        waiting = now
+        polls = polls + 1
+    }
+}
+
 // Waits until the performer holds `count` idle workers (a worker says it is idle a moment after its answer).
 fn idle_workers_reach(count) = {
     let mut polls = 0
@@ -81,6 +97,7 @@ test "the worker that went idle last takes the next job; the idle workers past t
     let together = IDLE_WORKERS_KEPT_MOST + 3
     let gates = map(range(0, together), (number) => chan.new())
     let mut workers = []
+    wait_for_settled_workers()
     for number in range(0, together) {
         let before = waiting_threads()
         let gate = gates[number]

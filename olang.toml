@@ -1,10 +1,10 @@
 [package]
 name = "loom"
-version = "0.4.1"
+version = "0.5.0"
 public = ["test", "lib.test", "lib.invariants", "lib.perform", "lib.replay", "lib.view", "lib.engine", "lib.commands", "lib.compare", "lib.fuzz", "lib.sweep"]
 authors = []
 license = "MIT"
-olang = "1.2.0"
+olang = "1.2.2"
 # Carried by an application built with `olang build --app` (asset.read).
 assets = ["fonts"]
 

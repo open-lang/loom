@@ -2,7 +2,7 @@
 
 Loom is developed, used and verified on macOS.
 
-Linux (arm64) was last tested in December 2026 on olang 1.2.0, headless in
+Linux (arm64) was last tested in December 2026 on olang 1.2.2, headless in
 an Ubuntu 24.04 container: the suite and the pseudo-terminal check passed
 there. The benchmark gate last passed there in October 2026 (its Linux
 baseline is `tools/bench_baseline.linux.json`). A real Linux window has

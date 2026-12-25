@@ -2,14 +2,14 @@
 //! terminal. The same test, with the semantic readers, holds in each; in
 //! the terminal each example passes Heddle's sweep and fuzzer (the pty
 //! check is tools/pty_check.py: a real pseudo-terminal).
-use examples.counter.app { PROGRAM as COUNTER }
-use examples.form.app { PROGRAM as FORM }
-use examples.gallery.app { PROGRAM as GALLERY }
-use examples.workspace.app { PROGRAM as WORKSPACE }
-use examples.table.app { PROGRAM as TABLE }
+use examples.counter.app as counter_app { PROGRAM as COUNTER }
+use examples.form.app as form_app { PROGRAM as FORM }
+use examples.gallery.app as gallery_app { PROGRAM as GALLERY }
+use examples.workspace.app as workspace_app { PROGRAM as WORKSPACE }
+use examples.table.app as table_app { PROGRAM as TABLE }
 use lib.test { drive, drive_each, press, type_text, click, model, text_of, focused, windows, face_of, screen }
 use lib.terminal { terminal_program }
-use heddle.test { drive as h_drive, sweep as h_sweep, fuzz as h_fuzz }
+use heddle.test as heddle_test { drive as h_drive, sweep as h_sweep, fuzz as h_fuzz }
 
 test "one test, both faces: the counter" {
     let faces = drive_each(COUNTER, { size: (360, 220) }, (session) => {

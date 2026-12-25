@@ -4,11 +4,11 @@
 use lib.view { window, column, row, text, heading, button, input, select, split, scroll, spacer, menu, memo, windows_of, children_of }
 use lib.layout { layout, layout_ctx, place, ENGINE_KEEPS_KEYED_PLACEMENTS }
 use lib.theme { theme }
-use examples.counter.app { PROGRAM as COUNTER }
-use examples.form.app { PROGRAM as FORM }
-use examples.gallery.app { PROGRAM as GALLERY }
-use examples.table.app { PROGRAM as TABLE }
-use examples.workspace.app { PROGRAM as WORKSPACE }
+use examples.counter.app as counter_app { PROGRAM as COUNTER }
+use examples.form.app as form_app { PROGRAM as FORM }
+use examples.gallery.app as gallery_app { PROGRAM as GALLERY }
+use examples.table.app as table_app { PROGRAM as TABLE }
+use examples.workspace.app as workspace_app { PROGRAM as WORKSPACE }
 
 fn content_of(program) = {
     let (state, _effects) = (program.init)([])

@@ -9,7 +9,7 @@ on:
     inputs:
       olang_ref:
         description: "the olang branch or tag to build (it needs the gui feature)"
-        default: v1.2.0
+        default: v1.2.2
       rounds:
         description: "fuzz rounds per example"
         default: "40"

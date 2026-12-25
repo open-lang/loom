@@ -32,7 +32,7 @@ share fn update(m, msg) = match msg.tag {
     _ => (m, [])
 }
 
-share fn view(m) = window("main", { title: "Gallery", size: (560, 380) },
+share fn view(m) = window("main", { title: "Gallery", size: (560, 380), min: (420, 300) },
     column({ pad: 24, gap: 12 }, [
         heading(1, "Gallery"),
         row({ gap: 12, align: "center" }, [

@@ -33,7 +33,7 @@ run({ init: (args) => (0, []), update: (count, message) => (count + 1, []), view
 
 ## Getting started
 
-Loom needs olang 1.2.0 or newer.
+Loom needs olang 1.2.2 or newer.
 
 ```bash
 otc add open-lang/loom

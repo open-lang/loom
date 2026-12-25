@@ -27,11 +27,11 @@ fn panel(m) = if m.tab == 0 =>
         log_view("log", m.log, { name: "Build log" })
     ])
 
-share fn view(m) = window("main", { title: "Workspace", size: (760, 480) },
+share fn view(m) = window("main", { title: "Workspace", size: (760, 480), min: (640, 400) },
     split("split", m.ratio, "resize",
         column({ pad: 12, gap: 8 }, [text((), "Files", { muted: true, size: 12 }), list_view("files", FILES, m.file, "file", { name: "Files" })]),
         column({ pad: 16 }, [tabs("tabs", ["Preview", "Build"], m.tab, "tab", panel(m), { name: "Views" })]),
-        { min: 140 }))
+        { min: 200 }))
 
 share let PROGRAM = { name: "Workspace", module: "examples.workspace.app", rtl: true, faces: ["window", "terminal"], init: init, update: update, view: view, subscriptions: subscriptions,
                        handles: ["resize", "file", "tab", "build", "stop", "tick"] }
